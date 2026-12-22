@@ -1,18 +1,18 @@
-# CAD Render Assistant 1.1.1
+# CAD Render Assistant 1.1.2
 
 Linux x86_64와 CPython 3.12에서 실행하는 개인용 CAD 도구다. 설치 후에는 CAD 서버, 별도 계정, Docker, 사용자 PC 연결 없이 비서의 컴퓨터에서 계산한다. 기계 부품 서식 54종과 사용자 지정 shape/1 문서를 지원한다. 채팅 비서가 요청을 해석하며 이 도구는 치수로 형상과 도면을 만든다.
 
 ## 설치
 
-전달받은 압축 파일의 SHA-256을 발신자가 따로 알려 준 값과 대조한다. 실행이 허용된 새 작업 폴더에 압축을 풀고 `cad-render-1.1.1`에서 `sha256sum -c SHA256SUMS`로 내부 파일을 확인한다. 아래의 `DEST`는 비서가 계속 쓸 수 있는 새 폴더다. 홈에 쓸 수 없다면 작업 공간의 절대 경로를 선택한다. 기존 시험판과 환경은 보존한다.
+전달받은 압축 파일의 SHA-256을 발신자가 따로 알려 준 값과 대조한다. 실행이 허용된 새 작업 폴더에 압축을 풀고 `cad-render-1.1.2`에서 `sha256sum -c SHA256SUMS`로 내부 파일을 확인한다. 아래의 `DEST`는 비서가 계속 쓸 수 있는 새 폴더다. 홈에 쓸 수 없다면 작업 공간의 절대 경로를 선택한다. 기존 시험판과 환경은 보존한다.
 
 ```bash
-DEST="$PWD/../cad-render-tools-1.1.1"
+DEST="$PWD/../cad-render-tools-1.1.2"
 ```
 
 먼저 `python3.12 -B -E -P install.py --prefix "$DEST" --preflight`로 검사한다. 임시 폴더에서 쓰기와 실행 권한을 검사하고 현재 Python이 OCP·Pillow·ezdxf를 불러오는지 확인한다. 네트워크를 조회하거나 도구를 설치하지 않는다. 저장 기간, 네트워크 정책과 첨부 제한은 별도로 확인한다.
 
-- `prefix_exists`가 참이면 기존에 신뢰한 실행 경로의 버전과 doctor 결과를 확인한다. 정상인 1.1.1은 재사용한다. 다른 버전 또는 무관한 폴더에는 덮어쓰지 않는다.
+- `prefix_exists`가 참이면 기존에 신뢰한 실행 경로의 버전과 doctor 결과를 확인한다. 정상인 1.1.2은 재사용한다. 다른 버전 또는 무관한 폴더에는 덮어쓰지 않는다.
 - `recommendation`은 추가 다운로드 없이 가능한 방식을 제안한다. existing은 현재 Python으로 일반 설치를 시도할 수 있다는 뜻이다. wasm은 Node 미리보기, spec은 설계 입력만 인계하는 방식이다. 최종 사용 가능 여부는 설치 검사로 판단한다.
 - 정밀 도면이 필요하면 일반 설치를 우선한다. 의존성이 없으면 허용된 다운로드 또는 오프라인 ZIP을 사용한다. 둘 다 불가능하면 DXF를 만들 수 없는 이유를 알린다. 미리보기만 원하는 경우에 WASM을 선택한다.
 
@@ -86,7 +86,7 @@ CAD="$DEST/cad-render"
 
 새 버전은 별도 새 경로에 설치하고 검사 후 비서가 사용하는 경로를 바꾼다. 문제 발생 시 이전 경로로 되돌린다. 설치 폴더를 옮기면 실행 파일과 가상환경의 경로가 달라지므로 새 위치에서 다시 설치한다. 제거할 때는 설치 경로를 확인하고 필요한 도면을 먼저 보관한다. 이 설치로 생성한 전용 폴더만 제거한다. 재사용한 외부 가상환경은 유지한다.
 
-일반 Python 배포 방식도 쓸 수 있다. Linux x86_64에서 `pipx install --python python3.12 ./cad_render_assistant-1.1.1-py3-none-linux_x86_64.whl`을 실행하면 전용 환경에 의존성을 설치한다. 이 방법은 패키지 저장소에 접속할 수 있고 설치 파일의 해시 고정 절차가 다르므로 기본 설치 방법은 위의 install.py다. pipx 설치 후 `cad-render doctor`와 `cad-render skill`을 실행한다.
+일반 Python 배포 방식도 쓸 수 있다. Linux x86_64에서 `pipx install --python python3.12 ./cad_render_assistant-1.1.2-py3-none-linux_x86_64.whl`을 실행하면 전용 환경에 의존성을 설치한다. 이 방법은 패키지 저장소에 접속할 수 있고 설치 파일의 해시 고정 절차가 다르므로 기본 설치 방법은 위의 install.py다. pipx 설치 후 `cad-render doctor`와 `cad-render skill`을 실행한다.
 
 ## 구성과 출처
 

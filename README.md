@@ -4,7 +4,7 @@
 
 ## 비서에게 보낼 한 문장
 
-> https://github.com/Kazzoooo/cad-render-assistant 에서 v1.1.1을 받아 네 작업 공간에 설치해 줘. 기존 CAD용 Python을 우선 쓰고, 없으면 공식 PyPI에서 필요한 패키지만 새 가상환경에 설치해도 돼. 설치 검사를 통과하면 SKILL.md와 실행 경로를 기억해서 다음부터 “CAD로 그려 줘”라고 하면 사용해 줘.
+> https://github.com/Kazzoooo/cad-render-assistant 에서 v1.1.2를 받아 네 작업 공간에 설치해 줘. 기존 CAD용 Python을 우선 쓰고, 없으면 공식 PyPI에서 필요한 패키지만 새 가상환경에 설치해도 돼. 설치 검사를 통과하면 SKILL.md와 실행 경로를 기억해서 다음부터 “CAD로 그려 줘”라고 하면 사용해 줘.
 
 설치 후에는 이렇게 요청해 보세요.
 
@@ -33,10 +33,10 @@ PC로 옮길 때는 “PC에서 이어서 작업할 ZIP을 줘”라고 요청�
 3. 이전 CAD 가상환경이 있으면 아래 `PY`에 해당 Python 3.12의 절대 경로를 지정합니다. 코드 블록의 각 명령은 앞 단계가 성공했을 때만 실행합니다.
 
 ```bash
-DEST="$PWD/tools/cad-render-1.1.1"
+DEST="$PWD/tools/cad-render-1.1.2"
 PY=python3.12
-git clone --depth 1 --branch v1.1.1 https://github.com/Kazzoooo/cad-render-assistant.git cad-render-source-1.1.1
-cd cad-render-source-1.1.1
+git clone --depth 1 --branch v1.1.2 https://github.com/Kazzoooo/cad-render-assistant.git cad-render-source-1.1.2
+cd cad-render-source-1.1.2
 sha256sum -c SHA256SUMS
 "$PY" -B -E -P install.py --prefix "$DEST" --preflight
 ```
@@ -47,7 +47,7 @@ sha256sum -c SHA256SUMS
 "$PY" -B -E -P install.py --prefix "$DEST" --download-if-missing
 ```
 
-Git을 사용할 수 없다면 [기본 ZIP](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.1/CAD-Render-Assistant-1.1.1-linux-x86_64.zip)을 [릴리스 SHA-256](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.1/SHA256SUMS)과 대조하고 새 폴더에 풉니다. `cad-render-1.1.1`으로 이동해 위의 검사와 설치 명령을 실행합니다. `DEST`는 압축을 푼 폴더 밖에 지정합니다.
+Git을 사용할 수 없다면 [기본 ZIP](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.2/CAD-Render-Assistant-1.1.2-linux-x86_64.zip)을 [릴리스 SHA-256](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.2/SHA256SUMS)과 대조하고 새 폴더에 풉니다. `cad-render-1.1.2`로 이동해 위의 검사와 설치 명령을 실행합니다. `DEST`는 압축을 푼 폴더 밖에 지정합니다.
 
 ### 다운로드 범위
 
@@ -70,6 +70,6 @@ CAD="$DEST/cad-render"
 - 결과의 `status`와 경고를 먼저 읽고 이번 `output` 폴더에서 `attachments`에 지정된 파일을 확인합니다. 다음 수정에 쓸 `input.shape.json`과 검사 결과 `report.json`을 보관합니다. 편집용 HTML은 요청할 때 전달합니다. 별도 게시나 업로드는 필요 없습니다.
 - 54종의 예제 치수는 검토용 가정입니다. 도면을 열어 경고와 표기를 확인하고 제작 전에 치수, 재질, 공차, 가공 조건을 확인하세요.
 
-[부품 만들기와 수정 방법](SKILL.md) · [다른 설치 방법과 제거](README.ko.md) · [릴리스 파일](https://github.com/Kazzoooo/cad-render-assistant/releases/tag/v1.1.1) · [엔진 소스와 외부 라이브러리](THIRD_PARTY_NOTICES.md)
+[부품 만들기와 수정 방법](SKILL.md) · [다른 설치 방법과 제거](README.ko.md) · [릴리스 파일](https://github.com/Kazzoooo/cad-render-assistant/releases/tag/v1.1.2) · [엔진 소스와 외부 라이브러리](THIRD_PARTY_NOTICES.md)
 
-이 저장소는 설치용 배포본입니다. Python 코드와 실행 파일은 wheel 안에 들어 있습니다. Sculta의 소스와 빌드용 의존성은 같은 릴리스에서 [소스 압축 파일](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.1/Sculta-0.4.6-source.tar.gz)로도 제공합니다.
+이 저장소는 설치용 배포본입니다. Python 코드와 실행 파일은 wheel 안에 들어 있습니다. Sculta의 소스와 빌드용 의존성은 같은 릴리스에서 [소스 압축 파일](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.2/Sculta-0.4.6-source.tar.gz)로도 제공합니다.

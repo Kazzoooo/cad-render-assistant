@@ -6,7 +6,7 @@ These notices describe the components listed below. The installation does not re
 
 The Linux CLI and WebAssembly engine are built from [wrong-nebula/sculta at 00e8244](https://github.com/wrong-nebula/sculta/tree/00e82449f6bc806a746f0d839e329c84250fed1c). Sculta is licensed under GPL-3.0-or-later. It is provided without warranty.
 
-- [Complete engine source archive for this release](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.1/Sculta-0.4.6-source.tar.gz) includes the workspace, grammar, Cargo.lock, offline Cargo dependencies, license texts and build instructions in BUILD.md.
+- [Complete engine source archive for this release](https://github.com/Kazzoooo/cad-render-assistant/releases/download/v1.1.2/Sculta-0.4.6-source.tar.gz) includes the workspace, grammar, Cargo.lock, offline Cargo dependencies, license texts and build instructions in BUILD.md.
 - The original engine source and GPL text are also inside the wheel at `cad_render_assistant/source/sculta`. A wheel is a ZIP archive.
 - The package's command runs the native engine as a separate process. The optional Node preview and the standalone edit.html use the same Sculta WebAssembly module. Each editor includes license texts and a reference to the source archive for this release.
 - The archive and the wheel preserve the engine's license and attribution. The engine's license is available [from the upstream repository](https://github.com/wrong-nebula/sculta/blob/00e82449f6bc806a746f0d839e329c84250fed1c/LICENSE).

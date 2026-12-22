@@ -14,8 +14,8 @@ import venv
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-WHEEL = "cad_render_assistant-1.1.1-py3-none-linux_x86_64.whl"
-WHEEL_HASH = "5a434576048917c368d787aac674354e63a8fbf8a5d23a1cdda94455a7ee8493"
+WHEEL = "cad_render_assistant-1.1.2-py3-none-linux_x86_64.whl"
+WHEEL_HASH = "5dd16c4a6e98806a6ccbab44a055c50569fec247ca50af4edb1487a26db0f6c3"
 LOCK_HASH = "40df2a4a147b24b665af73a6f4e5425ac6231d04cfd87eba260302d6698a8e34"
 START = ("import sys; sys.path.insert(0,sys.argv.pop(1)); "
          "from cad_render_assistant.cli import main; raise SystemExit(main())")
